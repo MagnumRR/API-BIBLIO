@@ -57,18 +57,39 @@
 ## Clonar pasta do projeto
    * Clonar: https://github.com/MagnumRR/API-BIBLIO.git
    
-## Utilização
+## Utilização/comandos
     Importante a criação de um ambiente virtual. O desenvolvimento deste projeto foi realizado no sistema operacional Windows.        
     * Criação do ambiente virtual:
         python -m venv venv
     * Ativando:    
         .\venv\Scripts\activate
 
-    * Realizar migração:
-        Comando: python manage.py migrate
-        iniciar servidor local: python manage.py runserver
+    * Instalação do Django:
+        pip install django
 
-    * Obs: não esquercer de adicionar o projeto nas configurações do Django (settings.py > INSTALLED_APPS = [])    
+    Criando o coração do projeto:
+        django-admin startproject app
+
+    Criando pasta do projeto ("biblio"):
+        python manage.py startapp biblio         
+
+    * Varificação e migração de tabelas:
+        Comando: 
+        1) python manage.py makemigrations
+        2) python manage.py migrate
+
+    * Iniciando o servidor local:
+        python manage.py runserver
+
+    * Criação de superusuário para acesso ao Admin do Django:
+        python manage.py createsuperuser
+        - Informar um nome.
+        - Informar um email.
+        - Informar uma senha.
+        
+    * Obs: não esquercer de adicionar o projeto nas configurações do Django (settings.py > INSTALLED_APPS = [])
+
+    * Os testes e consumo da API foi realizado utilizando o Postman    
 
 ## Autor
    Magnum Ribeiro Rodrigues dos Santos                      
